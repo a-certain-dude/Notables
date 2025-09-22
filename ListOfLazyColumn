@@ -1,0 +1,28 @@
+@Composable
+fun ProgrammingConceptsScreen(modifier: Modifier = Modifier) {
+    // Assuming this screen is part of a larger navigation structure
+    // that provides an AppBar, Scaffold, etc.
+
+    val concepts = listOf(
+        R.string.concept_variable_title to R.string.concept_variable_body,
+        R.string.concept_constants_title to R.string.concept_constants_body,
+        R.string.concept_function_title to R.string.concept_function_body,
+        R.string.concept_loop_title to R.string.concept_loop_body,
+        R.string.concept_array_title to R.string.concept_array_body
+    )
+
+    LazyColumn(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(vertical = 16.dp)
+    ) {
+        items(concepts) { (titleRes, bodyRes) ->
+            TitleText(title = stringResource(id = titleRes))
+            Spacer(modifier = Modifier.height(4.dp)) // Small space between title and body
+            SeeMore(body = stringResource(id = bodyRes)) // Or just Text() if SeeMore isn't needed for these short ones
+            Spacer(modifier = Modifier.height(16.dp)) // Space before the next concept
+        }
+    }
+}
